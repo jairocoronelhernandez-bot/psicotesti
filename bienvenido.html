@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido</title>
+
+    <!-- Conexión CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Contenedor principal -->
+    <div class="contenedormenu">
+
+        <!-- Encabezado -->
+       <h1 class="tituloBienvenido">Bienvenido Usuario</h1>
+
+        <!-- Nombre del usuario -->
+        <h2 id="nombreUsuario"></h2>
+
+        <!-- Botón cerrar sesión -->
+        <button class="btnCerrarSesion" onclick="cerrarSesion()">
+        Cerrar sesión
+        </button>
+
+    </div>
+
+
+    <!-- Contenedor menú principal -->
+    
+    <div class="contenedormenu1">
+          
+       <h2 class="titulo-menu">Menú</h2>
+
+       <button class="btn-vacantes" onclick="abrirVacantes()">
+       VACANTES
+       </button>
+
+       <button class="btn-registro" onclick="abrirRegistro()">
+       REGISTRO
+       </button>
+
+       
+    </div>
+
+
+
+
+
+    <!-- Contenedor de registro de candidatos -->
+
+    <section id="seccion-inicio" class="seccion">
+                
+        <h4 style="position:relative; top:-260px; left:6px; color:#6A889C;">
+           
+            FICHA DE REGISTRO DE CANDIDATOS.
+                      
+        </h4>
+
+            <div id="miContenedor1">
+
+                <div class="contenedor formulario">
+
+                    <input type="text" id="cedis" placeholder="Escribe el nombre del cedis o cliente.....">
+
+                    <input type="text" id="vacante" placeholder="Escribe la vacante.....">
+
+                    <input type="text" id="nombre" placeholder="Escribe el nombre.....">
+
+                    <input type="text" id="estudios" placeholder="Nivel de estudios.....">
+
+                    <input type="text" id="entrevista" placeholder="Fecha de entrevista.....">
+
+                    <input type="text" id="hora" placeholder="Hora de entrevista.....">
+
+                    <input type="text" id="edad" placeholder="Edad del candidato (a).....">
+
+                    <input type="text" id="telefono" placeholder="Número de contacto.....">
+
+                    <input type="text" id="domicilio" placeholder="Domicilio.....">
+
+                    <input type="text" id="observaciones" placeholder="Observaciones.....">
+
+                    <button class="btn-guardar" onclick="guardarDatos()">GUARDAR</button>
+                              
+ 
+                </div>
+
+             </div>
+
+
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    <!-- JavaScript -->
+
+    <script>
+
+        // Función cerrar sesión
+        function cerrarSesion() {
+
+            localStorage.removeItem("nombreUsuario");
+
+            // Regresar al Login
+            window.location.href = "index.html";
+        }
+
+
+       function abrirVacantes() {
+        window.open("vacantes.html", "_blank");
+        }
+
+        function abrirRegistro() {
+        window.open("registro.html", "_blank");
+        }
+
+
+
+
+
+ 
+
+
+
+
+// DESPLAZAR CURSOR DENTRO DE LOS IMPUT EN TABLA DE REGISTRO DE CANDIDATOS
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const contenedor = document.getElementById("miContenedor1");
+
+    const elementos = Array.from(
+        contenedor.querySelectorAll(
+            "input:not([disabled]), button.btn-guardar"
+        )
+    );
+
+    contenedor.addEventListener("keydown", function(event) {
+
+        const actual = elementos.indexOf(document.activeElement);
+
+        if (actual === -1) return;
+
+        // BAJAR
+        if (event.key === "ArrowDown") {
+
+            event.preventDefault();
+
+            const siguiente = Math.min(
+                actual + 1,
+                elementos.length - 1
+            );
+
+            elementos[siguiente].focus();
+        }
+
+        // SUBIR
+        if (event.key === "ArrowUp") {
+
+            event.preventDefault();
+
+            const anterior = Math.max(actual - 1, 0);
+
+            elementos[anterior].focus();
+        }
+
+        // GUARDAR
+        if (
+            event.key === "Enter" &&
+            document.activeElement.classList.contains("btn-guardar")
+        ) {
+
+            event.preventDefault();
+
+            guardarDatos();
+        }
+
+    });
+
+});
+
+// ------------------------------------------------------------------
+
+
+
+// GUARDAR AL PRESIONAR ENTER EN LA FICHA DE REGISTRO DE CANDIDATOS 
+if (
+    event.key === "Enter" &&
+    document.activeElement.classList.contains("btn-guardar")
+) {
+    event.preventDefault();
+    guardarDatos();
+}
+
+// ------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+// NAVEGACIÓN CON LAS CUATRO FLECHAS
+
+tabla.addEventListener("keydown", function(event) {
+
+    const celda = event.target.closest("td[contenteditable='true']");
+
+    if (!celda) return;
+
+    const fila = celda.parentElement;
+    const filaIndex = Array.from(tabla.rows).indexOf(fila);
+    const columnaIndex = celda.cellIndex;
+
+    let destinoFila = filaIndex;
+    let destinoColumna = columnaIndex;
+
+    const seleccion = window.getSelection();
+
+    // OBTENER POSICIÓN DEL CURSOR
+    function posicionCursor() {
+
+        if (!seleccion.rangeCount) return 0;
+
+        const rango = seleccion.getRangeAt(0);
+        const previo = rango.cloneRange();
+
+        previo.selectNodeContents(celda);
+        previo.setEnd(rango.startContainer, rango.startOffset);
+
+        return previo.toString().length;
+    }
+
+    const posicion = posicionCursor();
+    const longitud = celda.textContent.length;
+
+    // FLECHA DERECHA
+    if (event.key === "ArrowRight") {
+
+        if (posicion < longitud) return;
+
+        destinoColumna++;
+    }
+
+    // FLECHA IZQUIERDA
+    else if (event.key === "ArrowLeft") {
+
+        if (posicion > 0) return;
+
+        destinoColumna--;
+    }
+
+    // FLECHA ABAJO
+    else if (event.key === "ArrowDown") {
+
+        destinoFila++;
+    }
+
+    // FLECHA ARRIBA
+    else if (event.key === "ArrowUp") {
+
+        destinoFila--;
+    }
+
+    else {
+        return;
+    }
+
+    // COMPROBAR LÍMITES DE LA TABLA
+    if (
+        destinoFila < 0 ||
+        destinoFila >= tabla.rows.length ||
+        destinoColumna < 0 ||
+        destinoColumna >= tabla.rows[destinoFila].cells.length
+    ) {
+        event.preventDefault();
+        return;
+    }
+
+    event.preventDefault();
+
+    // SELECCIONAR NUEVA CELDA
+    const nuevaCelda =
+        tabla.rows[destinoFila].cells[destinoColumna];
+
+    nuevaCelda.focus();
+
+    // COLOCAR EL CURSOR
+    const rangoNuevo = document.createRange();
+
+    rangoNuevo.selectNodeContents(nuevaCelda);
+
+    if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        rangoNuevo.collapse(false);
+    } else {
+        rangoNuevo.collapse(true);
+    }
+
+    seleccion.removeAllRanges();
+    seleccion.addRange(rangoNuevo);
+
+});
+// ----------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+function guardarDatos() {
+
+    const registro = {
+        cedis: document.getElementById("cedis").value,
+        vacante: document.getElementById("vacante").value,
+        nombre: document.getElementById("nombre").value,
+        estudios: document.getElementById("estudios").value,
+        entrevista: document.getElementById("entrevista").value,
+        hora: document.getElementById("hora").value,
+        edad: document.getElementById("edad").value,
+        telefono: document.getElementById("telefono").value,
+        domicilio: document.getElementById("domicilio").value,
+        observaciones: document.getElementById("observaciones").value
+    };
+
+    // Recuperar registros anteriores
+    let registros = JSON.parse(localStorage.getItem("registrosCandidatos")) || [];
+
+    // Agregar nuevo registro
+    registros.push(registro);
+
+    // Guardar en localStorage
+    localStorage.setItem("registrosCandidatos", JSON.stringify(registros));
+
+    // Limpiar inputs
+    document.querySelectorAll("#miContenedor1 input").forEach(input => {
+        input.value = "";
+    });
+
+    // Regresar cursor
+    document.getElementById("cedis").focus();
+
+    alert("Registro guardado correctamente");
+
+}
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+
+</body>
+</html>

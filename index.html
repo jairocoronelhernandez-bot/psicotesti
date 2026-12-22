@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <img src="RECORTE.jpeg" alt="logoLogin" class="logoLogin">
+    
+   <h1 class="tituloencabezadologin">Reclutamiento y Selección.</h1>
+
+    <div class="contenedorlogin2">
+
+        <link rel="stylesheet" href="style.css">
+
+        <div class="recuadro">
+
+          <p>¡¡Bienvenido a nuestro sistema integral de reclutamiento!!</p>
+          <p>EVALUAMOS, ANALIZAMOS Y POTENCIAMOS.</p>
+
+        </div>
+
+        <div class="contenedorlogin1">
+
+
+            <h2 class="titulo-login1">Iniciar sesión</h2>
+
+            <input type="text" id="usuario" class="input-login"
+            placeholder="Ingresa tu usuario">
+
+            <br><br>
+
+            <input type="password" id="contrasena" class="input-login"
+            placeholder="Ingresa tu contraseña">
+
+            <br><br>
+
+            <button type="button" class="btn-login" onclick="iniciarSesion()">
+                Ingresar
+            </button>
+             
+
+            <img src="BANNER_PSICOTESTI.png" alt="logoLogin" class="logoLogin1">
+
+
+            <p id="mensaje"></p>
+
+
+
+        </div>
+
+    </div>
+
+<script>
+
+    
+
+// VALIDAR USUARIO Y CONTRASEÑA
+function iniciarSesion() {
+
+    let usuario = document.getElementById("usuario").value;
+    let contrasena = document.getElementById("contrasena").value;
+
+    if (
+        (usuario === "jairo" && contrasena === "coronel") ||
+        (usuario === "magaly" && contrasena === "campos")
+    ) {
+
+        window.location.href = "bienvenido.html";
+
+    } else {
+
+        document.getElementById("mensaje").innerHTML =
+        "¡¡Usuario o contraseña incorrectos!!";
+
+    }
+
+}
+// ----------------------------------------------------------------
+
+// NAVEGACIÓN CON FLECHAS DEL TECLADO
+// NAVEGACIÓN CON FLECHAS DEL TECLADO
+document.addEventListener("keydown", function(event) {
+
+    const usuario = document.getElementById("usuario");
+    const contrasena = document.getElementById("contrasena");
+    const ingresar = document.querySelector(".btn-login");
+
+    // FLECHA ABAJO
+    if (event.key === "ArrowDown") {
+
+        if (document.activeElement === usuario) {
+            event.preventDefault();
+            contrasena.focus();
+        }
+
+        else if (document.activeElement === contrasena) {
+            event.preventDefault();
+            ingresar.focus();
+        }
+
+    }
+
+    // FLECHA ARRIBA
+    if (event.key === "ArrowUp") {
+
+        if (document.activeElement === ingresar) {
+            event.preventDefault();
+            contrasena.focus();
+        }
+
+        else if (document.activeElement === contrasena) {
+            event.preventDefault();
+            usuario.focus();
+        }
+
+    }
+
+});
+// ----------------------------------------------------------------
+
+</script>
+
+</body>
+</html>
