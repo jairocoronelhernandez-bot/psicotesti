@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido</title>
+
+    <!-- Conexión CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Contenedor principal -->
+    <div class="contenedormenu">
+
+       <!-- Boton de retroceso -->
+
+       <button class="btnRegresar" onclick="regresarInicio()">
+     ⬅️ REGRESAR
+       </button>
+
+        <!-- Encabezado -->
+
+
+        <!-- Nombre del usuario -->
+        <h2 id="nombreUsuario"></h2>
+
+     
+
+        <!-- Botón cerrar sesión -->
+        <button class="btnCerrarSesion1" onclick="cerrarSesion()">
+        Cerrar sesión
+        </button>
+       
+        <!-- Vacantes activas -->
+        <div id="vacantes" class="contenedorvacantes">
+   
+           
+
+
+    <table id="tablaVacantes" class="tablavacantes">
+
+    <thead>
+        <tr>
+                  <th>CLIENTE</th>
+                  <th>NOMBRE</th>
+                 <th>VACANTE</th>
+            <th>TELEFONO</th>
+            <th>EDAD</th>
+            <th>ESTUDIOS</th>
+            <th>RESIDENCIA</th>
+            <th>FECHA DE ENTREVISTA</th>
+            <th>HORA DE ENTREVISTA</th>
+            <th>STATUS</th>
+        </tr>
+    </thead>
+
+    <tbody id="contenidoVacantes">
+        <tr>
+            <td contenteditable="true"></td>
+            <td contenteditable="true"></td>
+            <td contenteditable="true"></td>
+            <td contenteditable="true"></td>
+            <td contenteditable="true"></td>
+            <td contenteditable="true"></td>
+            <td contenteditable="true"></td>
+            <td contenteditable="true"></td>
+            <td contenteditable="true"></td>
+            <td contenteditable="true"></td>
+        </tr>
+    </tbody>
+
+</table>
+    
+
+
+
+
+
+
+
+
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        // Función cerrar sesión
+        function cerrarSesion() {
+
+            localStorage.removeItem("nombreUsuario");
+
+            // Regresar al Login
+            window.location.href = "index.html";
+        }
+
+        // Función de abrirnueva pagina 
+       function abrirVacantes() {
+        window.open("vacantes.html", "_blank");
+        }
+
+        // Función de retroceso
+       function regresarInicio() {
+       window.location.href = "bienvenido.html";
+        }
+
+
+
+                  
+        
+        
+        
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const tabla = document.getElementById("contenidoVacantes");
+
+    // CREAR NUEVA FILA
+    function crearFila() {
+
+        let fila = tabla.insertRow();
+
+        for (let i = 0; i < 10; i++) {
+
+            let celda = fila.insertCell();
+            celda.contentEditable = "true";
+
+        }
+
+        return fila;
+    }
+
+
+    // VERIFICAR FILAS COMPLETAS
+    function verificarFilas() {
+
+        let filas = Array.from(tabla.rows);
+
+        let ultimaFila = filas[filas.length - 1];
+
+        let ultimaVacia = Array.from(ultimaFila.cells).every(
+            celda => celda.textContent.trim() === ""
+        );
+
+        // CREAR NUEVA FILA CUANDO LA ÚLTIMA ESTÉ COMPLETA
+        if (!ultimaVacia) {
+
+            let completa = Array.from(ultimaFila.cells).every(
+                celda => celda.textContent.trim() !== ""
+            );
+
+            if (completa) {
+                crearFila();
+            }
+
+        }
+
+    }
+
+
+    // DETECTAR ESCRITURA EN LA TABLA
+    tabla.addEventListener("input", verificarFilas);
+
+
+    // NAVEGACIÓN CON LAS CUATRO FLECHAS
+    tabla.addEventListener("keydown", function(event) {
+
+        const celda = event.target.closest("td");
+
+        if (!celda) return;
+
+        const fila = celda.parentElement;
+
+        const filas = Array.from(tabla.rows);
+
+        const filaActual = filas.indexOf(fila);
+        const columnaActual = celda.cellIndex;
+
+        let nuevaFila = filaActual;
+        let nuevaColumna = columnaActual;
+
+        switch (event.key) {
+
+            case "ArrowRight":
+                nuevaColumna++;
+                break;
+
+            case "ArrowLeft":
+                nuevaColumna--;
+                break;
+
+            case "ArrowDown":
+                nuevaFila++;
+                break;
+
+            case "ArrowUp":
+                nuevaFila--;
+                break;
+
+            default:
+                return;
+        }
+
+        // COMPROBAR LÍMITES
+        if (
+            nuevaFila < 0 ||
+            nuevaFila >= filas.length ||
+            nuevaColumna < 0 ||
+            nuevaColumna >= filas[nuevaFila].cells.length
+        ) {
+            event.preventDefault();
+            return;
+        }
+
+        event.preventDefault();
+
+        // MOVER CURSOR A LA NUEVA CELDA
+        const destino = filas[nuevaFila].cells[nuevaColumna];
+
+        destino.focus();
+
+        // COLOCAR CURSOR AL PRINCIPIO O FINAL
+        const rango = document.createRange();
+
+        rango.selectNodeContents(destino);
+
+        if (
+            event.key === "ArrowLeft" ||
+            event.key === "ArrowUp"
+        ) {
+            rango.collapse(false);
+        } else {
+            rango.collapse(true);
+        }
+
+        const seleccion = window.getSelection();
+
+        seleccion.removeAllRanges();
+        seleccion.addRange(rango);
+
+    });
+
+
+    // INICIAR TABLA
+    verificarFilas();
+
+
+    // GUARDAR DATOS DEL FORMULARIO
+    window.guardarDatos = function () {
+
+        let datos = [
+            document.getElementById("cedis").value,
+            document.getElementById("nombre").value,
+            document.getElementById("vacante").value,
+            document.getElementById("telefono").value,
+            document.getElementById("edad").value,
+            document.getElementById("estudios").value,
+            document.getElementById("domicilio").value,
+            document.getElementById("observaciones").value,
+            document.getElementById("entrevista").value,
+            document.getElementById("hora").value
+        ];
+
+        if (datos[1].trim() === "") {
+
+            alert("Escribe el nombre del candidato");
+
+            document.getElementById("nombre").focus();
+
+            return;
+        }
+
+        let filas = Array.from(tabla.rows);
+
+        let filaDisponible = filas.find(fila =>
+            Array.from(fila.cells).every(
+                celda => celda.textContent.trim() === ""
+            )
+        );
+
+        if (!filaDisponible) {
+            filaDisponible = crearFila();
+        }
+
+        // INSERTAR DATOS
+        datos.forEach((dato, indice) => {
+
+            filaDisponible.cells[indice].textContent = dato;
+
+        });
+
+        // VERIFICAR SI SE NECESITA OTRA FILA
+        verificarFilas();
+
+        // LIMPIAR FORMULARIO
+        document.querySelectorAll(".formulario input").forEach(input => {
+            input.value = "";
+        });
+
+        document.getElementById("cedis").focus();
+
+        alert("Registro guardado correctamente");
+
+    };
+
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const tabla = document.getElementById("contenidoVacantes");
+
+    // Recuperar información guardada
+    const registros = JSON.parse(localStorage.getItem("registrosCandidatos")) || [];
+
+    // Limpiar filas existentes
+    tabla.innerHTML = "";
+
+    // Mostrar registros
+    registros.forEach(registro => {
+
+        const fila = tabla.insertRow();
+
+        const datos = [
+            registro.cedis,
+            registro.nombre,
+            registro.vacante,
+            registro.telefono,
+            registro.edad,
+            registro.estudios,
+            registro.domicilio,
+            registro.entrevista,
+            registro.hora,
+            registro.observaciones
+        ];
+
+        datos.forEach(dato => {
+
+            const celda = fila.insertCell();
+
+            celda.textContent = dato;
+            celda.contentEditable = "true";
+
+        });
+
+    });
+
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+
+</body>
+</html>

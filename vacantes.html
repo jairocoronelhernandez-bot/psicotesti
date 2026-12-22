@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido</title>
+
+    <!-- Conexión CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Contenedor principal -->
+    <div class="contenedormenu">
+
+       <!-- Boton de retroceso -->
+
+       <button class="btnRegresar" onclick="regresarInicio()">
+     ⬅️ REGRESAR
+       </button>
+
+        <!-- Encabezado -->
+
+
+        <!-- Nombre del usuario -->
+        <h2 id="nombreUsuario"></h2>
+
+     
+
+        <!-- Botón cerrar sesión -->
+        <button class="btnCerrarSesion1" onclick="cerrarSesion()">
+        Cerrar sesión
+        </button>
+       
+        <!-- Vacantes activas -->
+        <div id="vacantes" class="contenedorvacantes">
+   
+            <div id="vacantes1" class="lista-vacantes">
+
+             <h4>FLASH TACO</h4>
+
+                <ol>
+
+                    <li>
+                      <span>MESERO</span>
+                      <strong>1 PERSONA</strong>
+                    </li>
+
+                    <li>
+                      <span>GARROTERO</span>
+                      <strong>2 PERSONAS</strong>
+                    </li>
+
+                    <li>
+                      <span>HOSTESS</span>
+                      <strong>1 PERSONA</strong>
+                    </li>
+
+                    <li>
+                      <span>MARKETING</span>
+                      <strong>1 PERSONA</strong>
+                    </li>
+
+                </ol>
+
+            </div>
+
+        </div>
+
+    
+
+
+
+
+
+
+
+
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        // Función cerrar sesión
+        function cerrarSesion() {
+
+            localStorage.removeItem("nombreUsuario");
+
+            // Regresar al Login
+            window.location.href = "index.html";
+        }
+
+        // Función de abrirnueva pagina 
+       function abrirVacantes() {
+        window.open("vacantes.html", "_blank");
+        }
+
+        // Función de retroceso
+       function regresarInicio() {
+       window.location.href = "bienvenido.html";
+        }
+
+
+
+
+    </script>
+
+</body>
+</html>
