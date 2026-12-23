@@ -348,7 +348,7 @@ tabla.addEventListener("keydown", function(event) {
 
 
 
-function guardarDatos() {
+async function guardarDatos() {
 
     const registro = {
         cedis: document.getElementById("cedis").value,
@@ -357,32 +357,54 @@ function guardarDatos() {
         estudios: document.getElementById("estudios").value,
         entrevista: document.getElementById("entrevista").value,
         hora: document.getElementById("hora").value,
-        edad: document.getElementById("edad").value,
+        edad: document.getElementById("edad").value === ""
+            ? null
+            : Number(document.getElementById("edad").value),
         telefono: document.getElementById("telefono").value,
         domicilio: document.getElementById("domicilio").value,
         observaciones: document.getElementById("observaciones").value
     };
 
-    // Recuperar registros anteriores
-    let registros = JSON.parse(localStorage.getItem("registrosCandidatos")) || [];
+    if (!registro.nombre.trim()) {
+        alert("Escribe el nombre del candidato");
+        document.getElementById("nombre").focus();
+        return;
+    }
 
-    // Agregar nuevo registro
-    registros.push(registro);
+    try {
+        const { error } = await supabaseCliente
+            .from("CANDIDATOS")
+            .insert([registro]);
 
-    // Guardar en localStorage
-    localStorage.setItem("registrosCandidatos", JSON.stringify(registros));
+        if (error) throw error;
 
-    // Limpiar inputs
-    document.querySelectorAll("#miContenedor1 input").forEach(input => {
-        input.value = "";
-    });
+        // Guardar también en el almacenamiento local
+        const registros = JSON.parse(
+            localStorage.getItem("registrosCandidatos") || "[]"
+        );
 
-    // Regresar cursor
-    document.getElementById("cedis").focus();
+        registros.push(registro);
 
-    alert("Registro guardado correctamente");
+        localStorage.setItem(
+            "registrosCandidatos",
+            JSON.stringify(registros)
+        );
 
+        // Limpiar formulario después de guardar
+        document.querySelectorAll("#miContenedor1 input").forEach(input => {
+            input.value = "";
+        });
+
+        document.getElementById("cedis").focus();
+
+        alert("Registro guardado correctamente en Supabase");
+
+    } catch (error) {
+        console.error(error);
+        alert("Error al guardar: " + error.message);
+    }
 }
+
 
 
 
