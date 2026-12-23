@@ -1,432 +1,315 @@
 <!DOCTYPE html>
 <html lang="es">
 
-<!-- CONEXIÓN CON SUPABASE -->
-<!-- CONEXIÓN CON SUPABASE -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-window.supabaseCliente = window.supabase.createClient(
-    "https://emqqmbeawqzofywzypdt.supabase.co",
-    "sb_publishable_NWSsbfr-ydJsKzC_IgGvhA_KDHnmL3J"
-);
-</script>
-
-    
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bienvenido</title>
 
-    <!-- Conexión CSS -->
+    <!-- CONEXIÓN CSS -->
     <link rel="stylesheet" href="styles.css">
+
+    <!-- BIBLIOTECA SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- CONEXIÓN CON SUPABASE -->
+    <script>
+        window.supabaseCliente = window.supabase.createClient(
+            "https://emqqmbeawqzofywzypdt.supabase.co",
+            "TU_CLAVE_PUBLICABLE"
+        );
+    </script>
 </head>
 
 <body>
 
-    <!-- Contenedor principal -->
+    <!-- CONTENEDOR PRINCIPAL -->
     <div class="contenedormenu">
 
-        <!-- Encabezado -->
-       <h1 class="tituloBienvenido">Bienvenido Usuario</h1>
+        <h1 class="tituloBienvenido">Bienvenido Usuario</h1>
 
-        <!-- Nombre del usuario -->
         <h2 id="nombreUsuario"></h2>
 
-        <!-- Botón cerrar sesión -->
         <button class="btnCerrarSesion" onclick="cerrarSesion()">
-        Cerrar sesión
+            Cerrar sesión
         </button>
 
     </div>
 
 
-    <!-- Contenedor menú principal -->
-    
+    <!-- MENÚ PRINCIPAL -->
     <div class="contenedormenu1">
-          
-       <h2 class="titulo-menu">Menú</h2>
 
-       <button class="btn-vacantes" onclick="abrirVacantes()">
-       VACANTES
-       </button>
+        <h2 class="titulo-menu">Menú</h2>
 
-       <button class="btn-registro" onclick="abrirRegistro()">
-       REGISTRO
-       </button>
+        <button class="btn-vacantes" onclick="abrirVacantes()">
+            VACANTES
+        </button>
 
-       
+        <button class="btn-registro" onclick="abrirRegistro()">
+            REGISTRO
+        </button>
+
     </div>
 
 
-
-
-
-    <!-- Contenedor de registro de candidatos -->
-
+    <!-- REGISTRO DE CANDIDATOS -->
     <section id="seccion-inicio" class="seccion">
-                
+
         <h4 style="position:relative; top:-260px; left:6px; color:#6A889C;">
-           
             FICHA DE REGISTRO DE CANDIDATOS.
-                      
         </h4>
 
-            <div id="miContenedor1">
+        <div id="miContenedor1">
 
-                <div class="contenedor formulario">
+            <div class="contenedor formulario">
 
-                    <input type="text" id="cedis" placeholder="Escribe el nombre del cedis o cliente.....">
+                <input type="text" id="cedis"
+                    placeholder="Escribe el nombre del cedis o cliente.....">
 
-                    <input type="text" id="vacante" placeholder="Escribe la vacante.....">
+                <input type="text" id="vacante"
+                    placeholder="Escribe la vacante.....">
 
-                    <input type="text" id="nombre" placeholder="Escribe el nombre.....">
+                <input type="text" id="nombre"
+                    placeholder="Escribe el nombre.....">
 
-                    <input type="text" id="estudios" placeholder="Nivel de estudios.....">
+                <input type="text" id="estudios"
+                    placeholder="Nivel de estudios.....">
 
-                    <input type="text" id="entrevista" placeholder="Fecha de entrevista.....">
+                <input type="text" id="entrevista"
+                    placeholder="Fecha de entrevista.....">
 
-                    <input type="text" id="hora" placeholder="Hora de entrevista.....">
+                <input type="text" id="hora"
+                    placeholder="Hora de entrevista.....">
 
-                    <input type="text" id="edad" placeholder="Edad del candidato (a).....">
+                <input type="text" id="edad"
+                    placeholder="Edad del candidato (a).....">
 
-                    <input type="text" id="telefono" placeholder="Número de contacto.....">
+                <input type="text" id="telefono"
+                    placeholder="Número de contacto.....">
 
-                    <input type="text" id="domicilio" placeholder="Domicilio.....">
+                <input type="text" id="domicilio"
+                    placeholder="Domicilio.....">
 
-                    <input type="text" id="observaciones" placeholder="Observaciones.....">
+                <input type="text" id="observaciones"
+                    placeholder="Observaciones.....">
 
-                    <button class="btn-guardar" onclick="guardarDatos()">GUARDAR</button>
-                              
- 
-                </div>
+                <button
+                    type="button"
+                    class="btn-guardar"
+                    onclick="guardarDatos()">
+                    GUARDAR
+                </button>
 
-             </div>
+            </div>
 
+        </div>
 
     </section>
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-    <!-- JavaScript -->
-
+    <!-- JAVASCRIPT -->
     <script>
 
-        // Función cerrar sesión
+        // CERRAR SESIÓN
         function cerrarSesion() {
-
             localStorage.removeItem("nombreUsuario");
-
-            // Regresar al Login
             window.location.href = "index.html";
         }
 
-
-       function abrirVacantes() {
-        window.open("vacantes.html", "_blank");
+        // ABRIR VACANTES
+        function abrirVacantes() {
+            window.open("vacantes.html", "_blank");
         }
 
+        // ABRIR REGISTRO
         function abrirRegistro() {
-        window.open("registro.html", "_blank");
+            window.open("registro.html", "_blank");
         }
 
 
+        // NAVEGACIÓN ENTRE CAMPOS
+        document.addEventListener("DOMContentLoaded", function () {
 
+            const contenedor = document.getElementById("miContenedor1");
 
-
- 
-
-
-
-
-// DESPLAZAR CURSOR DENTRO DE LOS IMPUT EN TABLA DE REGISTRO DE CANDIDATOS
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const contenedor = document.getElementById("miContenedor1");
-
-    const elementos = Array.from(
-        contenedor.querySelectorAll(
-            "input:not([disabled]), button.btn-guardar"
-        )
-    );
-
-    contenedor.addEventListener("keydown", function(event) {
-
-        const actual = elementos.indexOf(document.activeElement);
-
-        if (actual === -1) return;
-
-        // BAJAR
-        if (event.key === "ArrowDown") {
-
-            event.preventDefault();
-
-            const siguiente = Math.min(
-                actual + 1,
-                elementos.length - 1
+            const elementos = Array.from(
+                contenedor.querySelectorAll(
+                    "input:not([disabled]), button.btn-guardar"
+                )
             );
 
-            elementos[siguiente].focus();
-        }
+            contenedor.addEventListener("keydown", function (event) {
 
-        // SUBIR
-        if (event.key === "ArrowUp") {
+                const actual = elementos.indexOf(document.activeElement);
 
-            event.preventDefault();
+                if (actual === -1) return;
 
-            const anterior = Math.max(actual - 1, 0);
+                if (event.key === "ArrowDown") {
 
-            elementos[anterior].focus();
-        }
+                    event.preventDefault();
 
-        // GUARDAR
-        if (
-            event.key === "Enter" &&
-            document.activeElement.classList.contains("btn-guardar")
-        ) {
+                    const siguiente = Math.min(
+                        actual + 1,
+                        elementos.length - 1
+                    );
 
-            event.preventDefault();
+                    elementos[siguiente].focus();
+                }
 
-            guardarDatos();
-        }
+                if (event.key === "ArrowUp") {
 
-    });
+                    event.preventDefault();
 
-});
+                    const anterior = Math.max(
+                        actual - 1,
+                        0
+                    );
 
-// ------------------------------------------------------------------
+                    elementos[anterior].focus();
+                }
 
+            });
 
-
-// GUARDAR AL PRESIONAR ENTER EN LA FICHA DE REGISTRO DE CANDIDATOS 
-if (
-    event.key === "Enter" &&
-    document.activeElement.classList.contains("btn-guardar")
-) {
-    event.preventDefault();
-    guardarDatos();
-}
-
-// ------------------------------------------------------------------
-
-
-
-
-
-
-
-
-
-
-// NAVEGACIÓN CON LAS CUATRO FLECHAS
-
-tabla.addEventListener("keydown", function(event) {
-
-    const celda = event.target.closest("td[contenteditable='true']");
-
-    if (!celda) return;
-
-    const fila = celda.parentElement;
-    const filaIndex = Array.from(tabla.rows).indexOf(fila);
-    const columnaIndex = celda.cellIndex;
-
-    let destinoFila = filaIndex;
-    let destinoColumna = columnaIndex;
-
-    const seleccion = window.getSelection();
-
-    // OBTENER POSICIÓN DEL CURSOR
-    function posicionCursor() {
-
-        if (!seleccion.rangeCount) return 0;
-
-        const rango = seleccion.getRangeAt(0);
-        const previo = rango.cloneRange();
-
-        previo.selectNodeContents(celda);
-        previo.setEnd(rango.startContainer, rango.startOffset);
-
-        return previo.toString().length;
-    }
-
-    const posicion = posicionCursor();
-    const longitud = celda.textContent.length;
-
-    // FLECHA DERECHA
-    if (event.key === "ArrowRight") {
-
-        if (posicion < longitud) return;
-
-        destinoColumna++;
-    }
-
-    // FLECHA IZQUIERDA
-    else if (event.key === "ArrowLeft") {
-
-        if (posicion > 0) return;
-
-        destinoColumna--;
-    }
-
-    // FLECHA ABAJO
-    else if (event.key === "ArrowDown") {
-
-        destinoFila++;
-    }
-
-    // FLECHA ARRIBA
-    else if (event.key === "ArrowUp") {
-
-        destinoFila--;
-    }
-
-    else {
-        return;
-    }
-
-    // COMPROBAR LÍMITES DE LA TABLA
-    if (
-        destinoFila < 0 ||
-        destinoFila >= tabla.rows.length ||
-        destinoColumna < 0 ||
-        destinoColumna >= tabla.rows[destinoFila].cells.length
-    ) {
-        event.preventDefault();
-        return;
-    }
-
-    event.preventDefault();
-
-    // SELECCIONAR NUEVA CELDA
-    const nuevaCelda =
-        tabla.rows[destinoFila].cells[destinoColumna];
-
-    nuevaCelda.focus();
-
-    // COLOCAR EL CURSOR
-    const rangoNuevo = document.createRange();
-
-    rangoNuevo.selectNodeContents(nuevaCelda);
-
-    if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-        rangoNuevo.collapse(false);
-    } else {
-        rangoNuevo.collapse(true);
-    }
-
-    seleccion.removeAllRanges();
-    seleccion.addRange(rangoNuevo);
-
-});
-// ----------------------------------------------------------------
-
-
-
-
-
-
-
-
-
-
-
-
-
-async function guardarDatos() {
-
-    const registro = {
-        cedis: document.getElementById("cedis").value,
-        vacante: document.getElementById("vacante").value,
-        nombre: document.getElementById("nombre").value,
-        estudios: document.getElementById("estudios").value,
-        entrevista: document.getElementById("entrevista").value,
-        hora: document.getElementById("hora").value,
-        edad: document.getElementById("edad").value === ""
-            ? null
-            : Number(document.getElementById("edad").value),
-        telefono: document.getElementById("telefono").value,
-        domicilio: document.getElementById("domicilio").value,
-        observaciones: document.getElementById("observaciones").value
-    };
-
-    if (!registro.nombre.trim()) {
-        alert("Escribe el nombre del candidato");
-        document.getElementById("nombre").focus();
-        return;
-    }
-
-    try {
-        const { error } = await supabaseCliente
-            .from("CANDIDATOS")
-            .insert([registro]);
-
-        if (error) throw error;
-
-        // Guardar también en el almacenamiento local
-        const registros = JSON.parse(
-            localStorage.getItem("registrosCandidatos") || "[]"
-        );
-
-        registros.push(registro);
-
-        localStorage.setItem(
-            "registrosCandidatos",
-            JSON.stringify(registros)
-        );
-
-        // Limpiar formulario después de guardar
-        document.querySelectorAll("#miContenedor1 input").forEach(input => {
-            input.value = "";
         });
 
-        document.getElementById("cedis").focus();
 
-        alert("Registro guardado correctamente en Supabase");
+        // GUARDAR CANDIDATO EN SUPABASE
+        let guardando = false;
 
-    } catch (error) {
-        console.error(error);
-        alert("Error al guardar: " + error.message);
-    }
-}
+        async function guardarDatos() {
+
+            if (guardando) return;
+
+            const boton = document.querySelector(".btn-guardar");
+
+            const edadTexto = document.getElementById("edad").value.trim();
+
+            const registro = {
+
+                CLIENTE: document.getElementById("cedis").value.trim(),
+
+                VACANTE: document.getElementById("vacante").value.trim(),
+
+                NOMBRE: document.getElementById("nombre").value.trim(),
+
+                ESTUDIOS: document.getElementById("estudios").value.trim(),
+
+                ENTREVISTA: document.getElementById("entrevista").value.trim(),
+
+                HORA: document.getElementById("hora").value.trim(),
+
+                EDAD: edadTexto === "" ? null : Number(edadTexto),
+
+                TELEFONO: document.getElementById("telefono").value.trim(),
+
+                DOMICILIO: document.getElementById("domicilio").value.trim(),
+
+                OBSERVACIONES: document.getElementById("observaciones").value.trim()
+
+            };
 
 
+            // VALIDAR NOMBRE
+            if (!registro.NOMBRE) {
+
+                alert("Escribe el nombre del candidato");
+
+                document.getElementById("nombre").focus();
+
+                return;
+            }
 
 
+            // VALIDAR EDAD
+            if (
+                registro.EDAD !== null &&
+                (
+                    !Number.isInteger(registro.EDAD) ||
+                    registro.EDAD < 0 ||
+                    registro.EDAD > 120
+                )
+            ) {
+
+                alert("Escribe una edad válida");
+
+                document.getElementById("edad").focus();
+
+                return;
+            }
 
 
+            guardando = true;
+
+            boton.disabled = true;
+
+            boton.textContent = "GUARDANDO...";
 
 
+            try {
+
+                if (!window.supabaseCliente) {
+
+                    throw new Error(
+                        "No se encontró la conexión con Supabase"
+                    );
+
+                }
 
 
+                // INSERTAR REGISTRO
+                const { error } = await window.supabaseCliente
+                    .from("CANDIDATOS")
+                    .insert([registro]);
 
+
+                if (error) {
+
+                    throw error;
+
+                }
+
+
+                // LIMPIAR FORMULARIO
+                document.querySelectorAll(
+                    "#miContenedor1 input"
+                ).forEach(input => {
+
+                    input.value = "";
+
+                });
+
+
+                document.getElementById("cedis").focus();
+
+
+                alert(
+                    "Registro guardado correctamente en Supabase"
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Error al guardar en Supabase:",
+                    error
+                );
+
+                alert(
+                    "Error al guardar: " + error.message
+                );
+
+            } finally {
+
+                guardando = false;
+
+                boton.disabled = false;
+
+                boton.textContent = "GUARDAR";
+
+            }
+
+        }
 
     </script>
 
