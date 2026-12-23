@@ -2,6 +2,7 @@
 <html lang="es">
 
 <head>
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bienvenido</title>
@@ -14,11 +15,16 @@
 
     <!-- CONEXIÓN CON SUPABASE -->
     <script>
+        const SUPABASE_URL = "https://emqqmbeawqzofywzypdt.supabase.co";
+
+        const SUPABASE_KEY = "sb_publishable_NWSsbfr-ydJsKzC_IgGvhA_KDHnmL3J";
+
         window.supabaseCliente = window.supabase.createClient(
-            "https://emqqmbeawqzofywzypdt.supabase.co",
-            "TU_CLAVE_PUBLICABLE"
+            SUPABASE_URL,
+            SUPABASE_KEY
         );
     </script>
+
 </head>
 
 <body>
@@ -310,6 +316,13 @@
             }
 
         }
+
+
+         
+
+
+
+
 
     </script>
 
