@@ -1,402 +1,296 @@
 <!DOCTYPE html>
 <html lang="es">
 
-
-
-<script src="https://supabase.com/dashboard/project/emqqmbeawqzofywzypdt/editor/17654?schema=public"></script>
-
-<script>
-const supabaseCliente = window.supabase.createClient(
-    "https://supabase.com/dashboard/project/emqqmbeawqzofywzypdt/editor/17654?schema=public",
-    "sb_publishable_NWSsbfr-ydJsKzC_IgGvhA_KDHnmL3J"
-);
-</script>
-
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bienvenido</title>
 
-    <!-- Conexión CSS -->
+    <title>Registro de candidatos | PSICO TESTI</title>
+
+    <!-- CONEXIÓN CSS -->
     <link rel="stylesheet" href="styles.css">
+
+    <!-- BIBLIOTECA SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- CONEXIÓN CON SUPABASE -->
+    <script>
+        const SUPABASE_URL =
+            "https://emqqmbeawqzofywzypdt.supabase.co";
+
+        const SUPABASE_KEY =
+            "sb_publishable_NWSsbfr-ydJsKzC_IgGvhA_KDHnmL3J";
+
+        window.supabaseCliente = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+    </script>
+
 </head>
 
 <body>
 
-    <!-- Contenedor principal -->
+    <!-- CONTENEDOR PRINCIPAL -->
     <div class="contenedormenu">
 
-       <!-- Boton de retroceso -->
-
-       <button class="btnRegresar" onclick="regresarInicio()">
-     ⬅️ REGRESAR
-       </button>
-
-        <!-- Encabezado -->
-
-
-        <!-- Nombre del usuario -->
-        <h2 id="nombreUsuario"></h2>
-
-     
-
-        <!-- Botón cerrar sesión -->
-        <button class="btnCerrarSesion1" onclick="cerrarSesion()">
-        Cerrar sesión
+        <!-- BOTÓN REGRESAR -->
+        <button
+            type="button"
+            class="btnRegresar"
+            onclick="regresarInicio()">
+            ⬅ REGRESAR
         </button>
-       
-        <!-- Vacantes activas -->
+
+        <!-- ENCABEZADO -->
+        <h2>REGISTRO DE CANDIDATOS</h2>
+
+        <!-- USUARIO -->
+        <h3 id="nombreUsuario"></h3>
+
+        <!-- CERRAR SESIÓN -->
+        <button
+            type="button"
+            class="btnCerrarSesion1"
+            onclick="cerrarSesion()">
+            Cerrar sesión
+        </button>
+
+        <!-- CONTENEDOR DE REGISTROS -->
         <div id="vacantes" class="contenedorvacantes">
-   
-           
 
+            <p id="mensajeRegistros" role="status">
+                Verificando sesión...
+            </p>
 
-    <table id="tablaVacantes" class="tablavacantes">
+            <!-- TABLA DE CANDIDATOS -->
+            <table id="tablaVacantes" class="tablavacantes">
 
-    <thead>
-        <tr>
-                  <th>CLIENTE</th>
-                  <th>NOMBRE</th>
-                 <th>VACANTE</th>
-            <th>TELEFONO</th>
-            <th>EDAD</th>
-            <th>ESTUDIOS</th>
-            <th>RESIDENCIA</th>
-            <th>FECHA DE ENTREVISTA</th>
-            <th>HORA DE ENTREVISTA</th>
-            <th>STATUS</th>
-        </tr>
-    </thead>
+                <thead>
+                    <tr>
+                        <th>CLIENTE</th>
+                        <th>NOMBRE</th>
+                        <th>VACANTE</th>
+                        <th>TELÉFONO</th>
+                        <th>EDAD</th>
+                        <th>ESTUDIOS</th>
+                        <th>DOMICILIO</th>
+                        <th>FECHA DE ENTREVISTA</th>
+                        <th>HORA DE ENTREVISTA</th>
+                        <th>OBSERVACIONES</th>
+                    </tr>
+                </thead>
 
-    <tbody id="contenidoVacantes">
-        <tr>
-            <td contenteditable="true"></td>
-            <td contenteditable="true"></td>
-            <td contenteditable="true"></td>
-            <td contenteditable="true"></td>
-            <td contenteditable="true"></td>
-            <td contenteditable="true"></td>
-            <td contenteditable="true"></td>
-            <td contenteditable="true"></td>
-            <td contenteditable="true"></td>
-            <td contenteditable="true"></td>
-        </tr>
-    </tbody>
+                <tbody id="contenidoVacantes">
+                </tbody>
 
-</table>
-    
+            </table>
 
+        </div>
 
+    </div>
 
-
-
-
-
-
-
-
-    <!-- JavaScript -->
-
+    <!-- JAVASCRIPT -->
     <script>
 
-        // Función cerrar sesión
-        function cerrarSesion() {
+        // ======================================
+        // VERIFICAR SESIÓN
+        // ======================================
 
-            localStorage.removeItem("nombreUsuario");
+        async function verificarSesion() {
 
-            // Regresar al Login
-            window.location.href = "index.html";
-        }
+            try {
 
-        // Función de abrirnueva pagina 
-       function abrirVacantes() {
-        window.open("vacantes.html", "_blank");
-        }
+                const { data, error } =
+                    await window.supabaseCliente.auth.getUser();
 
-        // Función de retroceso
-       function regresarInicio() {
-       window.location.href = "bienvenido.html";
-        }
+                if (error || !data.user) {
 
+                    window.location.replace("index.html");
+                    return null;
 
+                }
 
-                  
-        
-        
-        
+                document.getElementById(
+                    "nombreUsuario"
+                ).textContent = data.user.email;
 
-document.addEventListener("DOMContentLoaded", function () {
+                return data.user;
 
-    const tabla = document.getElementById("contenidoVacantes");
+            } catch (error) {
 
-    // CREAR NUEVA FILA
-    function crearFila() {
+                console.error(
+                    "Error al verificar sesión:",
+                    error
+                );
 
-        let fila = tabla.insertRow();
+                window.location.replace("index.html");
+                return null;
 
-        for (let i = 0; i < 10; i++) {
-
-            let celda = fila.insertCell();
-            celda.contentEditable = "true";
-
-        }
-
-        return fila;
-    }
-
-
-    // VERIFICAR FILAS COMPLETAS
-    function verificarFilas() {
-
-        let filas = Array.from(tabla.rows);
-
-        let ultimaFila = filas[filas.length - 1];
-
-        let ultimaVacia = Array.from(ultimaFila.cells).every(
-            celda => celda.textContent.trim() === ""
-        );
-
-        // CREAR NUEVA FILA CUANDO LA ÚLTIMA ESTÉ COMPLETA
-        if (!ultimaVacia) {
-
-            let completa = Array.from(ultimaFila.cells).every(
-                celda => celda.textContent.trim() !== ""
-            );
-
-            if (completa) {
-                crearFila();
             }
 
         }
 
-    }
 
+        // ======================================
+        // CARGAR CANDIDATOS DESDE SUPABASE
+        // ======================================
 
-    // DETECTAR ESCRITURA EN LA TABLA
-    tabla.addEventListener("input", verificarFilas);
+        async function cargarCandidatos() {
 
+            const tabla =
+                document.getElementById("contenidoVacantes");
 
-    // NAVEGACIÓN CON LAS CUATRO FLECHAS
-    tabla.addEventListener("keydown", function(event) {
+            const mensaje =
+                document.getElementById("mensajeRegistros");
 
-        const celda = event.target.closest("td");
+            mensaje.textContent = "Cargando candidatos...";
 
-        if (!celda) return;
+            try {
 
-        const fila = celda.parentElement;
+                const { data, error } =
+                    await window.supabaseCliente
+                        .from("CANDIDATOS")
+                        .select("*");
 
-        const filas = Array.from(tabla.rows);
+                if (error) {
+                    throw error;
+                }
 
-        const filaActual = filas.indexOf(fila);
-        const columnaActual = celda.cellIndex;
+                // LIMPIAR TABLA
+                tabla.innerHTML = "";
 
-        let nuevaFila = filaActual;
-        let nuevaColumna = columnaActual;
+                // COMPROBAR SI HAY REGISTROS
+                if (!data || data.length === 0) {
 
-        switch (event.key) {
+                    mensaje.textContent =
+                        "No hay candidatos registrados.";
 
-            case "ArrowRight":
-                nuevaColumna++;
-                break;
+                    return;
 
-            case "ArrowLeft":
-                nuevaColumna--;
-                break;
+                }
 
-            case "ArrowDown":
-                nuevaFila++;
-                break;
+                // MOSTRAR CANDIDATOS
+                data.forEach(registro => {
 
-            case "ArrowUp":
-                nuevaFila--;
-                break;
+                    const fila = tabla.insertRow();
 
-            default:
-                return;
+                    const datos = [
+
+                        registro.CLIENTE,
+                        registro.NOMBRE,
+                        registro.VACANTE,
+                        registro.TELEFONO,
+                        registro.EDAD,
+                        registro.ESTUDIOS,
+                        registro.DOMICILIO,
+                        registro.ENTREVISTA,
+                        registro.HORA,
+                        registro.OBSERVACIONES
+
+                    ];
+
+                    datos.forEach(dato => {
+
+                        const celda = fila.insertCell();
+
+                        celda.textContent = dato ?? "";
+
+                    });
+
+                });
+
+                mensaje.textContent =
+                    "Candidatos registrados: " + data.length;
+
+                console.log(
+                    "Candidatos cargados correctamente"
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Error al cargar candidatos:",
+                    error
+                );
+
+                mensaje.textContent =
+                    "No se pudieron cargar los candidatos.";
+
+                alert(
+                    "Error al cargar candidatos: " +
+                    error.message
+                );
+
+            }
+
         }
 
-        // COMPROBAR LÍMITES
-        if (
-            nuevaFila < 0 ||
-            nuevaFila >= filas.length ||
-            nuevaColumna < 0 ||
-            nuevaColumna >= filas[nuevaFila].cells.length
-        ) {
-            event.preventDefault();
-            return;
+
+        // ======================================
+        // REGRESAR AL FORMULARIO
+        // ======================================
+
+        function regresarInicio() {
+
+            window.location.href = "bienvenido.html";
+
         }
 
-        event.preventDefault();
 
-        // MOVER CURSOR A LA NUEVA CELDA
-        const destino = filas[nuevaFila].cells[nuevaColumna];
+        // ======================================
+        // CERRAR SESIÓN
+        // ======================================
 
-        destino.focus();
+        async function cerrarSesion() {
 
-        // COLOCAR CURSOR AL PRINCIPIO O FINAL
-        const rango = document.createRange();
+            try {
 
-        rango.selectNodeContents(destino);
+                const { error } =
+                    await window.supabaseCliente.auth.signOut();
 
-        if (
-            event.key === "ArrowLeft" ||
-            event.key === "ArrowUp"
-        ) {
-            rango.collapse(false);
-        } else {
-            rango.collapse(true);
+                if (error) {
+                    throw error;
+                }
+
+                localStorage.removeItem("nombreUsuario");
+
+                window.location.replace("index.html");
+
+            } catch (error) {
+
+                console.error(
+                    "Error al cerrar sesión:",
+                    error
+                );
+
+                alert(
+                    "No se pudo cerrar sesión. Inténtalo nuevamente."
+                );
+
+            }
+
         }
 
-        const seleccion = window.getSelection();
 
-        seleccion.removeAllRanges();
-        seleccion.addRange(rango);
+        // ======================================
+        // INICIAR PÁGINA
+        // ======================================
 
-    });
+        document.addEventListener(
+            "DOMContentLoaded",
+            async function () {
 
+                const usuario = await verificarSesion();
 
-    // INICIAR TABLA
-    verificarFilas();
+                if (!usuario) {
+                    return;
+                }
 
+                await cargarCandidatos();
 
-
-
-
-
-
-
-
-
-    // GUARDAR DATOS DEL FORMULARIO
-    window.guardarDatos = function () {
-
-        let datos = [
-            document.getElementById("cedis").value,
-            document.getElementById("nombre").value,
-            document.getElementById("vacante").value,
-            document.getElementById("telefono").value,
-            document.getElementById("edad").value,
-            document.getElementById("estudios").value,
-            document.getElementById("domicilio").value,
-            document.getElementById("observaciones").value,
-            document.getElementById("entrevista").value,
-            document.getElementById("hora").value
-        ];
-
-        if (datos[1].trim() === "") {
-
-            alert("Escribe el nombre del candidato");
-
-            document.getElementById("nombre").focus();
-
-            return;
-        }
-
-        let filas = Array.from(tabla.rows);
-
-        let filaDisponible = filas.find(fila =>
-            Array.from(fila.cells).every(
-                celda => celda.textContent.trim() === ""
-            )
+            }
         );
-
-        if (!filaDisponible) {
-            filaDisponible = crearFila();
-        }
-
-        // INSERTAR DATOS
-        datos.forEach((dato, indice) => {
-
-            filaDisponible.cells[indice].textContent = dato;
-
-        });
-
-        // VERIFICAR SI SE NECESITA OTRA FILA
-        verificarFilas();
-
-        // LIMPIAR FORMULARIO
-        document.querySelectorAll(".formulario input").forEach(input => {
-            input.value = "";
-        });
-
-        document.getElementById("cedis").focus();
-
-        alert("Registro guardado correctamente");
-
-    };
-
-});
-
-
-
-
-
-
-
-
-
-
-
-
-
-document.addEventListener("DOMContentLoaded", function() {
-
-    const tabla = document.getElementById("contenidoVacantes");
-
-    // Recuperar información guardada
-    const registros = JSON.parse(localStorage.getItem("registrosCandidatos")) || [];
-
-    // Limpiar filas existentes
-    tabla.innerHTML = "";
-
-    // Mostrar registros
-    registros.forEach(registro => {
-
-        const fila = tabla.insertRow();
-
-        const datos = [
-            registro.cedis,
-            registro.nombre,
-            registro.vacante,
-            registro.telefono,
-            registro.edad,
-            registro.estudios,
-            registro.domicilio,
-            registro.entrevista,
-            registro.hora,
-            registro.observaciones
-        ];
-
-        datos.forEach(dato => {
-
-            const celda = fila.insertCell();
-
-            celda.textContent = dato;
-            celda.contentEditable = "true";
-
-        });
-
-    });
-
-});
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     </script>
 

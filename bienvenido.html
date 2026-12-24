@@ -23,6 +23,35 @@
             SUPABASE_URL,
             SUPABASE_KEY
         );
+
+       // VERIFICAR USUARIO AUTENTICADO
+async function verificarSesion() {
+    try {
+        const { data, error } =
+            await window.supabaseCliente.auth.getUser();
+
+        if (error || !data.user) {
+            window.location.replace("index.html");
+            return;
+        }
+
+        console.log("Usuario autenticado correctamente");
+
+    } catch (error) {
+        console.error("Error al verificar sesión:", error);
+        window.location.replace("index.html");
+    }
+}
+
+verificarSesion();
+
+
+
+
+
+
+
+
     </script>
 
 </head>

@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar sesión</title>
     <link rel="stylesheet" href="styles.css">
+    <!-- BIBLIOTECA SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+       <!-- CONEXIÓN CON SUPABASE -->
+    <script>
+        const SUPABASE_URL = "https://emqqmbeawqzofywzypdt.supabase.co";
+
+        const SUPABASE_KEY = "sb_publishable_NWSsbfr-ydJsKzC_IgGvhA_KDHnmL3J";
+
+        window.supabaseCliente = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+    </script>
+
 </head>
 
 <body>
@@ -59,26 +74,38 @@
 
     
 
-// VALIDAR USUARIO Y CONTRASEÑA
-function iniciarSesion() {
+// INICIAR SESIÓN CON SUPABASE
+async function iniciarSesion() {
+    const email = document.getElementById("usuario").value.trim();
+    const contrasena = document.getElementById("contrasena").value;
+    const mensaje = document.getElementById("mensaje");
 
-    let usuario = document.getElementById("usuario").value;
-    let contrasena = document.getElementById("contrasena").value;
+    mensaje.textContent = "";
 
-    if (
-        (usuario === "jairo" && contrasena === "coronel") ||
-        (usuario === "magaly" && contrasena === "campos")
-    ) {
-
-        window.location.href = "bienvenido.html";
-
-    } else {
-
-        document.getElementById("mensaje").innerHTML =
-        "¡¡Usuario o contraseña incorrectos!!";
-
+    if (!email || !contrasena) {
+        mensaje.textContent = "Introduce tu correo y contraseña.";
+        return;
     }
 
+    try {
+        const { data, error } =
+            await window.supabaseCliente.auth.signInWithPassword({
+                email: email,
+                password: contrasena
+            });
+
+        if (error) throw error;
+
+        if (data.session) {
+            window.location.href = "bienvenido.html";
+        } else {
+            mensaje.textContent = "No se pudo iniciar sesión.";
+        }
+
+    } catch (error) {
+        console.error("Error de autenticación:", error.message);
+        mensaje.textContent = "Correo o contraseña incorrectos.";
+    }
 }
 // ----------------------------------------------------------------
 
